@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# Course Player
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React + Tailwind implementation of the Course Player page, split into small,
+reusable components instead of one big file.
 
-## Available Scripts
+## Structure
 
-In the project directory, you can run:
+```
+src/
+├── CoursePlayerPage.jsx        # top-level page, composes everything
+├── data/
+│   └── courseData.js           # all content lives here (swap for an API call later)
+└── components/
+    ├── Breadcrumb.jsx
+    ├── CourseHeader.jsx
+    ├── VideoPlayer.jsx
+    ├── SocialLinks.jsx
+    ├── MaterialItem.jsx
+    ├── CourseMaterials.jsx
+    ├── Comments/
+    │   ├── CommentItem.jsx
+    │   ├── CommentForm.jsx
+    │   └── CommentsSection.jsx   # owns comment state, renders items + form
+    └── Sidebar/
+        ├── ProgressTracker.jsx
+        ├── LessonRow.jsx
+        ├── WeekCard.jsx
+        └── TopicsSidebar.jsx
+```
 
-### `npm start`
+Every component takes plain props, so each one is reusable on its own
+(e.g. `<WeekCard />` works anywhere you have a `{ title, subtitle, lessons }`
+object, not just on this page).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Install
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+This assumes an existing Vite/CRA/Next project with Tailwind already
+configured.
 
-### `npm test`
+```bash
+npm install lucide-react
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Copy the `src` folder's contents into your project, then render:
 
-### `npm run build`
+```jsx
+import CoursePlayerPage from "./CoursePlayerPage";
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+export default function App() {
+  return <CoursePlayerPage />;
+}
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Notes on the source design
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- The screenshot shows "Course Materials" and the last "Week 5-8" block
+  repeated twice — that reads like a duplicate placeholder in the mock
+  rather than an intentional design. This implementation keeps one clean
+  set of materials (laid out in the same two-column grid) and two distinct
+  weeks; add more entries to `weeks` in `courseData.js` any time.
+- Avatars/thumbnail use placeholder image services (`pravatar.cc`,
+  `picsum.photos`) — swap `course.videoThumbnail` and each comment's
+  `avatar` for real assets.
+- The lock icon, quiz badges ("N QUESTION" / "N MINUTES"), and progress
+  tracker are all data-driven from `courseData.js`, so wiring in real
+  progress/lesson-completion logic just means updating that data (or
+  fetching it) rather than touching the components.
